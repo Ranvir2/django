@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8"> <![endif]-->
+<!--[if IE 8]>         <html class="no-js lt-ie9"> <![endif]-->
+<!--[if gt IE 8]>      <html class="no-js"> <!--<![endif]-->
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title>Register Form</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <style>
+            @import url('https://fonts.googleapis.com/css2?family=Lora&family=Yeseva+One&display=swap');
+
+            * {
+            --hibiscus-love: #fc465c;
+            --fine-ii: #f9b198;
+            --afl: #fac8af;
+            --mexican-sky: #cfdddd;
+            --brasillia-peach: #facb85;
+            --free: #33032d;
+            --captured: #2b2120;
+
+            --primary-color: var(--brasillia-peach);
+            --secondary-color: var(--hibiscus-love);
+            --tertiary-color: var(--fine-ii);
+            --quadrary-color: var(--afl);
+            --bg-color: var(--mexican-sky);
+            --text-color: var(--free);
+            --header-color: var(--captured);
+            --error-color: var(--hibiscus-love);
+            --success-color: #73d12e;
+
+            box-sizing: border-box;
+            }
+
+            h1,
+            h2,
+            h3,
+            h4,
+            h5 {
+            font-family: 'Yeseva One', Georgia, cursive;
+            color: var(--header-color);
+            }
+
+            body {
+            font-family: 'Lora', 'Times New Roman', serif;
+            background-color: var(--bg-color);
+            color: var(--free);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-flow: column nowrap;
+            min-height: 100vh;
+            }
+
+            .form-container {
+                max-width: 400px;
+                margin: 50px auto;
+                padding: 20px;
+                border: 1px solid #ddd;
+                border-radius: 8px;
+                font-family: Arial, sans-serif;
+                background-color: var(--primary-color);
+                box-shadow: 20px 20px 60px #97a1a1, -20px -20px 60px #ffffff;
+            }
+            .form-control {
+                margin-bottom: 20px;
+            }
+            label {
+                display: block;
+                margin-bottom: 8px;
+                font-weight: bold;
+                color: var(--text-color);
+            }
+            input[type="text"], input[type="email"], input[type="password"] {
+                width: 100%;
+                padding: 12px;
+                border: 1px solid var(--quadrary-color);
+                border-radius: 4px;
+                font-size: 14px;
+                box-sizing: border-box;
+                background: var(--primary-color);
+                box-shadow: inset 3px 3px 7px #e9bd7c, inset -3px -3px 7px #ffd98e;
+            }
+            input:focus {
+                outline: none;
+                border-color: var(--tertiary-color);
+            }
+            small {
+                display: block;
+                margin-top: 5px;
+                font-size: 12px;
+                color: var(--error-color);
+            }
+            .btn {
+                background-color: var(--secondary-color);
+                color: white;
+                padding: 12px 24px;
+                border: none;
+                border-radius: 4px;
+                cursor: pointer;
+                font-size: 16px;
+                width: 100%;
+                font-family: 'Yeseva One', Georgia, cursive;
+                box-shadow: 4px 4px 8px #c19c66, -4px -4px 8px #fffaa4;
+                border: 1px solid #ec263c66;
+            }
+            .btn:hover {
+                background-color: #fc364c;
+            }
+            h2 {
+                text-align: center;
+                margin-bottom: 30px;
+                color: var(--header-color);
+            }
+        </style>
+    </head>
+    <body>
+        <div class="form-container">
+            <h2>Register form</h2>
+            <form method="post">
+                {% csrf_token %}
+                
+                <div class="form-control">
+                    <label for="username">Username</label>
+                    {{ form.username }}
+                    <small>
+                        {% if form.username.errors %}
+                            {{ form.username.errors.0 }}
+                        {% endif %}
+                    </small>
+                </div>
+
+                <div class="form-control">
+                    <label for="email">Email</label>
+                    {{ form.email }}
+                    <small>
+                        {% if form.email.errors %}
+                            {{ form.email.errors.0 }}
+                        {% endif %}
+                    </small>
+                </div>
+
+                <div class="form-control">
+                    <label for="password">Password</label>
+                    {{ form.password }}
+                    <small>
+                        {% if form.password.errors %}
+                            {{ form.password.errors.0 }}
+                        {% endif %}
+                    </small>
+                </div>
+
+                {% if form.non_field_errors %}
+                    <div class="form-control">
+                        <small>{{ form.non_field_errors.0 }}</small>
+                    </div>
+                {% endif %}
+
+                <button type="submit" class="btn">Register</button>
+            </form>
+        </div>
+        
+    </body>
+</html>
